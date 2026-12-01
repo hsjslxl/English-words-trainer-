@@ -1,0 +1,1212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</p>
+<p class="p1">&lt;meta name="theme-color" content="#f4f6fb"&gt;</p>
+<p class="p1">&lt;title&gt;Тренажёр английских слов&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">:root{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--bg: #f4f6fb;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--bg-grad: radial-gradient(circle at top left, #e7eefc 0%, #f4f6fb 48%, #f8f9fc 100%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--surface: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--surface-2: #f4f7fc;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--surface-3: #eef2f9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--text: #151e31;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--muted: #5c697e;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--subtle: #78859b;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--border: #dfe6f2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--border-strong: #c9d4e6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--accent: #2f5fd0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--accent-hover: #244eb0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--accent-soft: #eaf0ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--success-bg: #edf8f0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--success-text: #1f5e30;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--warn-bg: #fff8ea;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--warn-border: #f3d28b;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--warn-text: #7c4f05;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--danger-bg: #fff1ef;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--danger-text: #9d2c21;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--shadow: 0 14px 36px rgba(21, 30, 49, 0.06);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--shadow-sm: 0 4px 14px rgba(21, 30, 49, 0.04);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--radius-xl: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--radius-lg: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--radius-md: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-synthesis: none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">* { box-sizing: border-box; }</p>
+<p class="p2"><br></p>
+<p class="p1">body {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 100dvh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--bg-grad);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-font-smoothing: antialiased;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">main {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: min(100%, 780px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: clamp(16px, 4.5vw, 38px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding-bottom: calc(36px + env(safe-area-inset-bottom));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.header {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-wrap: wrap;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">h1 {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: clamp(25px, 6vw, 35px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.12;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -0.025em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0 0 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.sub {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 15px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.pill-badge {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 7px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow: var(--shadow-sm);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 8px 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>white-space: nowrap;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.pill-dot {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #28a745;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: var(--radius-xl);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: clamp(18px, 4.5vw, 32px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow: var(--shadow);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.controls-panel {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: var(--radius-lg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 14px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.controls-row {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-wrap: wrap;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.controls-row.split {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.field-group {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex: 1 1 180px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.field-group.grow {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex: 2 1 260px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.field-label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 0.06em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--subtle);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">select, input, button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font: inherit;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">select, input[type="search"], input[type="text"], input:not([type]) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border-strong);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: var(--radius-md);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 10px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: border-color 0.15s, box-shadow 0.15s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">select:focus, input:focus {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow: 0 0 0 3px rgba(47, 95, 208, 0.14);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.toggle-chip {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 42px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 8px 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: var(--radius-md);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border-strong);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: background 0.15s, border-color 0.15s, color 0.15s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.toggle-chip input {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>accent-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.toggle-chip.active {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--accent-soft);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: rgba(47, 95, 208, 0.35);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--accent);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.status-bar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 6px 0 12px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.count {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.meta-note {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--subtle);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.progress {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 10px 0 24px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.bar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 0%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: linear-gradient(90deg, var(--accent), #5882e5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: width 0.25s ease;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.prompt-head {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--subtle);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.pos-tag {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.word {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: clamp(28px, 7.5vw, 44px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.18;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -0.02em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow-wrap: anywhere;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 1.2em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.hint-box {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 13px 15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: var(--radius-md);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--warn-bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--warn-border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--warn-text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.5;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.hint-title {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 3px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.answer {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 20px 0 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1.5px solid var(--border-strong);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 54px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 17px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.answer.hint-active {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: #e0a838;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #fffdf8;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.row {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-wrap: wrap;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.row button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex: 1 1 145px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 46px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 11px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>touch-action: manipulation;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button:active:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateY(1px);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity: 0.45;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: not-allowed;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.primary {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #fff;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.primary:hover:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--accent-hover);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.soft {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #203763;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.soft:hover:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-3);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.ghost {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border-strong);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.ghost:hover:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.danger {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--danger-bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--danger-text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(157, 44, 33, 0.16);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.danger:hover:not(:disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #ffe5e1;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.answerbox {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 18px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 16px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.55;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.answerbox.show {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.answerbox strong {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow-wrap: anywhere;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.typed-echo {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.actions {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 12px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.small {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--subtle);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 12px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.5;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.import-status {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.45;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.finish {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.finish.show {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.finish h2 {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0 0 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -0.02em;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.summary {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0 0 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.55;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stats-grid {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns: repeat(3, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 18px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stat-card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--surface-2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 13px 14px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stat-num {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.15;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stat-lbl {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 3px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.missed {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 14px 0 22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14.5px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.missed th, .missed td {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 10px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>vertical-align: top;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.missed th {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: 0.05em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--subtle);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.empty {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--success-bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--success-text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(31, 94, 48, 0.16);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 16px 0 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 600;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.hidden {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: none !important;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@media (max-width: 560px) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom: calc(28px + env(safe-area-inset-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stats-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row button {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-basis: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.missed {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Тренажёр слов&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="sub"&gt;Введи перевод или нажми Enter. При неточном написании появится подсказка — ответ откроется только после повторного нажатия или кнопки «Показать ответ».&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="pill-badge" id="saveBadge" title="Прогресс автоматически сохраняется в браузере"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="pill-dot"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="saveStatusText"&gt;Автосохранение активно&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="quiz" class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls-panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="controls-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="field-label" for="direction"&gt;Направление&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select id="direction" aria-label="Направление перевода"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="en-ru"&gt;English → Русский&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="ru-en"&gt;Русский → English&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field-group grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="field-label" for="startWord"&gt;Старт с позиции / слова&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="startWord" type="search" list="wordList" aria-label="Выбери слово или номер из списка" placeholder="Номер (напр. 120) или слово..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;datalist id="wordList"&gt;&lt;/datalist&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field-group" style="flex: 0 0 auto; align-self: flex-end;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="soft" id="startBtn" type="button"&gt;Начать отсюда&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="controls-row split"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="toggle-chip" id="shuffleChip" for="shuffleToggle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="shuffleToggle" type="checkbox"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Перемешать слова&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="toggle-chip active" id="hintsChip" for="hintsToggle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="hintsToggle" type="checkbox" checked&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Подсказки при неточном вводе&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="ghost" id="prevBtn" type="button" title="Вернуться к предыдущей карточке"&gt;← Назад&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="soft" for="importFile" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:700;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Импорт таблицы</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="importFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="ghost" id="resetSaveBtn" type="button" title="Сбросить сохранённый прогресс и вернуться к полному списку"&gt;Сброс&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="importStatus" class="import-status" aria-live="polite"&gt;Загружено слов: 487. Поддерживаются .xlsx, .xls, .csv, .tsv с разделителями «;», «,» и табуляцией.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="status-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="count" class="count"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="sessionModeLabel" class="meta-note"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="progress"&gt;&lt;div id="bar" class="bar"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="prompt-head"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="label" id="promptLabel"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="pos-tag" id="cardIndexTag"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="word" id="prompt"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="hintBox" class="hint-box hidden" aria-live="polite"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="hint-title" id="hintTitle"&gt;Подсказка при неточном написании:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="hintText"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input id="typed" class="answer" placeholder="Введи перевод и нажми Enter (или сразу «Показать ответ»)" autocomplete="off" autocapitalize="off" spellcheck="false"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="answerBox" class="answerbox"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;В таблице:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong id="correctAnswer"&gt;&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="typedResult" class="typed-echo"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row" id="beforeReveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="primary" id="reveal" type="button"&gt;Показать ответ&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="danger" id="dontKnow" type="button"&gt;Не знаю слова&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="ghost" id="finishNow" type="button"&gt;Завершить тест&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row actions hidden" id="afterReveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="soft" id="gotIt" type="button"&gt;Знал / ответ верный&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="danger" id="missedIt" type="button"&gt;Ошибся&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="ghost" id="finishAfter" type="button"&gt;Завершить тест&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="small"&gt;Если ты ввёл неточный перевод и подсказки включены, нажатие &lt;strong&gt;Enter&lt;/strong&gt; сначала покажет подсказку (первые буквы / длину / совпадение), а не зачтёт сразу ошибку. Чтобы сразу открыть ответ, нажми &lt;strong&gt;«Показать ответ»&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="finish" class="card finish"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Тест завершён&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p id="summary" class="summary"&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-num" id="statReviewed"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-lbl"&gt;Пройдено карточек&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-num" id="statKnown" style="color: var(--success-text);"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-lbl"&gt;Отмечено верно&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-num" id="statMissed" style="color: var(--danger-text);"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-lbl"&gt;Ошибок и пропусков&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="missedOutput"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="primary hidden" id="practiceErrorsBtn" type="button"&gt;Работа над ошибками&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="soft" id="restart" type="button"&gt;Начать заново&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p1">&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script src="xlsx.full.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const DEFAULT_WORDS = [{"en": "can, may, must, shall, should", "ru": "модальные глаголы"}, {"en": "to", "ru": "частица неопределённой формы глагола, окончание «-ть»"}, {"en": "to", "ru": "в, к, на — предлог направления"}, {"en": "in", "ru": "в — местонахождение"}, {"en": "into", "ru": "внутрь, в"}, {"en": "what", "ru": "что? какой?"}, {"en": "who", "ru": "кто?"}, {"en": "where", "ru": "где? куда?"}, {"en": "when", "ru": "когда?"}, {"en": "how", "ru": "как?"}, {"en": "whom / who(m)", "ru": "кому? кого?"}, {"en": "whose", "ru": "чей?"}, {"en": "how many", "ru": "сколько? (с исчисляемыми)"}, {"en": "which", "ru": "который? какой? (из предложенных)"}, {"en": "how much", "ru": "сколько?"}, {"en": "why", "ru": "почему? зачем?"}, {"en": "what", "ru": "в целом, вообще, в мировом масштабе"}, {"en": "to spend (on)", "ru": "тратить (на)"}, {"en": "this", "ru": "этот, эта, это"}, {"en": "these", "ru": "эти"}, {"en": "that", "ru": "тот, та, то"}, {"en": "those", "ru": "те"}, {"en": "with", "ru": "чем? с помощью"}, {"en": "now", "ru": "сейчас"}, {"en": "at present", "ru": "в настоящее время"}, {"en": "at the moment", "ru": "в данный момент"}, {"en": "while", "ru": "пока, в то время как"}, {"en": "still", "ru": "всё ещё, до сих пор"}, {"en": "to go", "ru": "идти"}, {"en": "to take", "ru": "брать"}, {"en": "to sit", "ru": "сидеть"}, {"en": "going", "ru": "идущий"}, {"en": "taking", "ru": "берущий"}, {"en": "sitting", "ru": "сидящий"}, {"en": "a cloud", "ru": "облако"}, {"en": "the sun", "ru": "солнце"}, {"en": "a wind", "ru": "ветер"}, {"en": "snow", "ru": "снег"}, {"en": "rain", "ru": "дождь"}, {"en": "hail", "ru": "град"}, {"en": "cloudy", "ru": "облачный, облачно"}, {"en": "sunny", "ru": "солнечный, солнечно"}, {"en": "windy", "ru": "ветреный, ветрено"}, {"en": "snowy", "ru": "снежный, снежно"}, {"en": "rainy", "ru": "дождливый, дождливо"}, {"en": "cold", "ru": "холодный, холодно"}, {"en": "warm", "ru": "тёплый, тепло"}, {"en": "hot", "ru": "жаркий, жарко"}, {"en": "stuffy", "ru": "душный, душно"}, {"en": "cool", "ru": "прохладный, прохладно"}, {"en": "an umbrella", "ru": "зонт"}, {"en": "the sky", "ru": "небо"}, {"en": "nature", "ru": "природа"}, {"en": "weather", "ru": "погода"}, {"en": "today", "ru": "сегодня"}, {"en": "to sunbathe", "ru": "загорать"}, {"en": "miserable", "ru": "несчастный, бедный"}, {"en": "furious", "ru": "в ярости, злой"}, {"en": "to decide", "ru": "решать, принимать решение"}, {"en": "to escape", "ru": "сбегать"}, {"en": "heat", "ru": "жара"}, {"en": "awful / terrible", "ru": "ужасный"}, {"en": "to argue", "ru": "спорить, ругаться"}, {"en": "to break up with", "ru": "порвать отношения с кем-либо"}, {"en": "boiling", "ru": "очень жаркий, знойный"}, {"en": "to go sightseeing", "ru": "осматривать достопримечательности"}, {"en": "on my own", "ru": "сам, самостоятельно, сам по себе"}, {"en": "a couple", "ru": "пара"}, {"en": "to hold", "ru": "держать"}, {"en": "each other", "ru": "друг друга, друг другу"}, {"en": "a complete disaster", "ru": "полная катастрофа"}, {"en": "incredibly", "ru": "невероятно"}, {"en": "to spend (time, money)", "ru": "проводить (время), тратить (деньги)"}, {"en": "offensive", "ru": "обидный"}, {"en": "to shout (at)", "ru": "кричать (на)"}, {"en": "to happen (to)", "ru": "случаться (с)"}, {"en": "to speak / to talk", "ru": "разговаривать, беседовать с кем-либо"}, {"en": "to tell", "ru": "говорить, рассказывать кому-либо"}, {"en": "to say", "ru": "говорить, сказать"}, {"en": "abroad", "ru": "за границей"}, {"en": "an island", "ru": "остров"}, {"en": "to seem", "ru": "казаться"}, {"en": "during", "ru": "во время, в течение"}, {"en": "probably", "ru": "возможно"}, {"en": "as much as possible", "ru": "как можно больше"}, {"en": "ASAP (as soon as possible)", "ru": "как можно скорее, в ближайшее время"}, {"en": "mean", "ru": "скупой, жадный"}, {"en": "generous", "ru": "щедрый"}, {"en": "to cancel", "ru": "отменить"}, {"en": "to make sure", "ru": "убедиться"}, {"en": "guilty", "ru": "виновный"}, {"en": "sign", "ru": "знак, признак"}, {"en": "signature", "ru": "подпись"}, {"en": "in town", "ru": "в городе"}, {"en": "in bed", "ru": "в кровати"}, {"en": "in the country", "ru": "за городом"}, {"en": "in the north / south / west / east", "ru": "на севере / юге / западе / востоке"}, {"en": "in 1998", "ru": "в 1998 году"}, {"en": "in summer / winter / autumn / spring", "ru": "летом / зимой / осенью / весной"}, {"en": "in the afternoon / morning / evening", "ru": "днём / утром / вечером"}, {"en": "in an hour", "ru": "через час"}, {"en": "by 5 o’clock", "ru": "к пяти часам"}, {"en": "a book by Dickens", "ru": "книга Диккенса"}, {"en": "at 5 o’clock", "ru": "в пять часов"}, {"en": "at home / work / school", "ru": "дома / на работе / в школе"}, {"en": "at the table", "ru": "у стола, возле стола"}, {"en": "to look at", "ru": "смотреть на"}, {"en": "to look for", "ru": "искать"}, {"en": "to look after", "ru": "присматривать за"}, {"en": "to listen to", "ru": "слушать"}, {"en": "to laugh at", "ru": "смеяться над"}, {"en": "to complain about", "ru": "жаловаться на"}, {"en": "to wait for", "ru": "ждать"}, {"en": "to be afraid of", "ru": "бояться"}, {"en": "to speak to", "ru": "говорить с"}, {"en": "to compare to", "ru": "сравнивать с"}, {"en": "to answer", "ru": "отвечать (без предлога)"}, {"en": "to enter", "ru": "входить (без предлога)"}, {"en": "to turn right / left", "ru": "повернуть направо / налево"}, {"en": "to play football", "ru": "играть в футбол (без предлога)"}, {"en": "to speak on the phone", "ru": "разговаривать по телефону"}, {"en": "to hear on the radio", "ru": "услышать по радио"}, {"en": "a report on economics", "ru": "доклад по экономике"}, {"en": "to go along the corridor / road", "ru": "идти по коридору / дороге"}, {"en": "to go up / down the street", "ru": "идти по улице"}, {"en": "to travel about the country", "ru": "путешествовать по стране"}, {"en": "to go through the window", "ru": "лезть через окно"}, {"en": "to go across the road", "ru": "идти через дорогу, пересекать дорогу"}, {"en": "in three days", "ru": "через три дня"}, {"en": "over the river / fence", "ru": "через реку / забор"}, {"en": "this year / week / month / Friday", "ru": "в этом году / на этой неделе / в этом месяце / в эту пятницу"}, {"en": "that year / week / month / Friday", "ru": "в том году / на той неделе / в том месяце / в ту пятницу"}, {"en": "last year / week / month / Friday", "ru": "в прошлом году / на прошлой неделе / в прошлом месяце / в прошлую пятницу"}, {"en": "next year / week / month / Friday", "ru": "в следующем году / на следующей неделе / в следующем месяце / в следующую пятницу"}, {"en": "at noon", "ru": "в полдень"}, {"en": "at night", "ru": "ночью"}, {"en": "at midnight", "ru": "в полночь"}, {"en": "Solve problems", "ru": "решать проблемы"}, {"en": "Let me introduce myself", "ru": "разрешите мне представиться"}, {"en": "introduction", "ru": "вступление, введение; представление слушателю"}, {"en": "to notice", "ru": "замечать"}, {"en": "mood", "ru": "настроение"}, {"en": "average", "ru": "средний, усреднённый"}, {"en": "help", "ru": "может употребляться с to и без to"}, {"en": "make", "ru": "заставлять; после него to не ставится"}, {"en": "let", "ru": "разрешать, позволять; после него to не ставится"}, {"en": "to make a promise", "ru": "давать обещание"}, {"en": "to break a promise", "ru": "нарушать обещание"}, {"en": "to keep a promise", "ru": "сдерживать обещание"}, {"en": "plumber", "ru": "водопроводчик, сантехник"}, {"en": "injection", "ru": "укол, инъекция"}, {"en": "either", "ru": "тоже (в отрицательных предложениях)"}, {"en": "truth", "ru": "правда"}, {"en": "complete", "ru": "полный"}, {"en": "to borrow", "ru": "брать взаймы"}, {"en": "probably", "ru": "возможно"}, {"en": "to hurt", "ru": "причинять боль"}, {"en": "to lend", "ru": "давать взаймы"}, {"en": "to mean", "ru": "иметь в виду"}, {"en": "journey", "ru": "путешествие"}, {"en": "mean", "ru": "скупой, жадный"}, {"en": "research", "ru": "исследование"}, {"en": "to swap", "ru": "обмениваться"}, {"en": "eternal", "ru": "вечный"}, {"en": "whole", "ru": "весь, целый"}, {"en": "a piece of paper", "ru": "кусок бумаги"}, {"en": "to exist", "ru": "существовать"}, {"en": "just before", "ru": "прямо перед тем как"}, {"en": "Oh dear!", "ru": "О боже! О господи!"}, {"en": "to prefer", "ru": "предпочитать"}, {"en": "to place", "ru": "разместить, уместить"}, {"en": "pipe", "ru": "труба"}, {"en": "to hide", "ru": "прятать"}, {"en": "lyrics", "ru": "текст песни"}, {"en": "can", "ru": "мочь, уметь физически"}, {"en": "may", "ru": "мочь, можно (разрешение)"}, {"en": "must", "ru": "должен, быть должным"}, {"en": "could", "ru": "мог, умел"}, {"en": "might", "ru": "мог, можно было"}, {"en": "had to", "ru": "пришлось, должен был"}, {"en": "could not / couldn’t", "ru": "не мог"}, {"en": "might not / mightn’t", "ru": "нельзя было, не мог"}, {"en": "didn’t have to", "ru": "не пришлось"}, {"en": "will be able to", "ru": "смочь, быть в состоянии"}, {"en": "will be allowed to", "ru": "будет разрешено"}, {"en": "will have to", "ru": "придётся"}, {"en": "to be able to", "ru": "быть в состоянии"}, {"en": "to allow", "ru": "разрешать, позволять"}, {"en": "to have to", "ru": "приходиться"}, {"en": "half an hour", "ru": "полчаса"}, {"en": "an hour and a half", "ru": "полтора часа"}, {"en": "to wait (for)", "ru": "ждать"}, {"en": "wet", "ru": "мокрый"}, {"en": "a walk", "ru": "прогулка; ходить гулять"}, {"en": "to compare (to)", "ru": "сравнивать (с)"}, {"en": "lazy", "ru": "ленивый"}, {"en": "must", "ru": "должен"}, {"en": "to have to", "ru": "приходиться, быть должным"}, {"en": "mustn’t", "ru": "не должен; запрещено"}, {"en": "don’t have to", "ru": "не приходится; нет необходимости"}, {"en": "big", "ru": "большой"}, {"en": "small", "ru": "маленький"}, {"en": "many / much", "ru": "много"}, {"en": "few / little", "ru": "мало"}, {"en": "more", "ru": "больше"}, {"en": "fewer / less", "ru": "меньше"}, {"en": "good", "ru": "хороший"}, {"en": "bad", "ru": "плохой"}, {"en": "better", "ru": "лучше"}, {"en": "worse", "ru": "хуже"}, {"en": "the best", "ru": "самый лучший"}, {"en": "the worst", "ru": "самый плохой"}, {"en": "the most", "ru": "больше всего, самый"}, {"en": "the least", "ru": "меньше всего, наименьший"}, {"en": "than", "ru": "чем"}, {"en": "mine", "ru": "моя / моё"}, {"en": "yours", "ru": "твоя / твоё"}, {"en": "his", "ru": "его"}, {"en": "hers", "ru": "её"}, {"en": "its", "ru": "его / её (для предмета или животного)"}, {"en": "ours", "ru": "наша / наше"}, {"en": "theirs", "ru": "их"}, {"en": "Black Lives Matter", "ru": "Чёрные жизни имеют значение"}, {"en": "way", "ru": "путь, способ, образ"}, {"en": "Ferris’ wheel", "ru": "колесо обозрения"}, {"en": "to fill", "ru": "наполнять"}, {"en": "to be filled (with)", "ru": "быть наполненным (чем-либо)"}, {"en": "to suggest", "ru": "предлагать какую-либо идею"}, {"en": "suggestion", "ru": "предложение"}, {"en": "to provide", "ru": "обеспечивать, предоставлять"}, {"en": "to rotate", "ru": "вращаться"}, {"en": "at a high / low speed", "ru": "на высокой / низкой скорости"}, {"en": "to allow", "ru": "разрешать, позволять"}, {"en": "adult", "ru": "взрослый"}, {"en": "known as", "ru": "известный как"}, {"en": "rather / quite", "ru": "довольно, довольно-таки, вполне"}, {"en": "rather than (+ -ing)", "ru": "вместо, чем"}, {"en": "at once", "ru": "сразу же, тотчас же"}, {"en": "formal", "ru": "официальный"}, {"en": "huge range", "ru": "огромный ассортимент, большой выбор"}, {"en": "flower bed", "ru": "клумба"}, {"en": "bloom", "ru": "цветение"}, {"en": "pond", "ru": "пруд"}, {"en": "just", "ru": "только что"}, {"en": "ever", "ru": "когда-либо"}, {"en": "never", "ru": "никогда"}, {"en": "already", "ru": "уже"}, {"en": "yet", "ru": "ещё не; уже"}, {"en": "for (a year / a long time)", "ru": "на протяжении года / долгого времени"}, {"en": "since", "ru": "с какого-то времени"}, {"en": "by", "ru": "к какому-то времени"}, {"en": "recently", "ru": "недавно"}, {"en": "lately", "ru": "недавно, за последнее время"}, {"en": "this week / month / year", "ru": "на этой неделе / в этом месяце / в этом году"}, {"en": "to write / written", "ru": "писать / написанный"}, {"en": "to decide / decided", "ru": "решать / решённый"}, {"en": "to take / taken", "ru": "брать / взятый"}, {"en": "to arrive (in, at)", "ru": "прибывать (в)"}, {"en": "for ages", "ru": "целую вечность"}, {"en": "to receive", "ru": "получать"}, {"en": "a message", "ru": "сообщение, послание"}, {"en": "each other", "ru": "друг друга"}, {"en": "each", "ru": "каждый"}, {"en": "other", "ru": "другой"}, {"en": "abroad", "ru": "за границей"}, {"en": "different", "ru": "разный, различный; другой"}, {"en": "to try", "ru": "пробовать"}, {"en": "to taste", "ru": "пробовать на вкус"}, {"en": "to keep in touch", "ru": "быть на связи"}, {"en": "to touch", "ru": "трогать, касаться"}, {"en": "to see (saw, seen)", "ru": "видеть"}, {"en": "to hold (held, held)", "ru": "держать; проводить"}, {"en": "to forgive (forgave, forgiven)", "ru": "прощать"}, {"en": "to notice", "ru": "замечать"}, {"en": "to break (broke, broken)", "ru": "ломать, разбивать"}, {"en": "to hang (hung, hung)", "ru": "вешать; висеть"}, {"en": "to lose (lost, lost)", "ru": "терять"}, {"en": "to tear (tore, torn)", "ru": "рвать, разрывать"}, {"en": "outstanding", "ru": "выдающийся"}, {"en": "to show off", "ru": "понтоваться"}, {"en": "in general", "ru": "в целом, в общем"}, {"en": "attitude (to)", "ru": "отношение (к)"}, {"en": "feature", "ru": "черта, особенность"}, {"en": "character features", "ru": "черты характера"}, {"en": "cleanliness", "ru": "чистота"}, {"en": "order", "ru": "порядок"}, {"en": "it’s clear", "ru": "ясно, понятно"}, {"en": "quality", "ru": "качество"}, {"en": "a store", "ru": "магазин"}, {"en": "a chain", "ru": "цепь; сеть магазинов"}, {"en": "behind", "ru": "позади, за"}, {"en": "rarely", "ru": "редко"}, {"en": "although", "ru": "хотя"}, {"en": "to prefer", "ru": "предпочитать"}, {"en": "a shop assistant", "ru": "продавец"}, {"en": "all over the world", "ru": "по всему миру"}, {"en": "successful", "ru": "успешный"}, {"en": "main", "ru": "главный, основной"}, {"en": "reason", "ru": "причина"}, {"en": "to react", "ru": "реагировать"}, {"en": "fashion", "ru": "мода"}, {"en": "fashionable", "ru": "модный"}, {"en": "to produce", "ru": "производить"}, {"en": "a customer", "ru": "покупатель, клиент"}, {"en": "to hurry up", "ru": "торопиться"}, {"en": "to sell (sold, sold)", "ru": "продавать"}, {"en": "to be ill", "ru": "болеть, быть больным"}, {"en": "without", "ru": "без"}, {"en": "to pass", "ru": "пройти; сдать экзамен"}, {"en": "an exam / examination", "ru": "экзамен"}, {"en": "to visit", "ru": "посетить, навестить"}, {"en": "to drive somebody mad", "ru": "доводить до бешенства, раздражать"}, {"en": "to make somebody’s bed", "ru": "заправлять чью-либо кровать"}, {"en": "to tidy", "ru": "чистить, убирать"}, {"en": "mess", "ru": "беспорядок"}, {"en": "floor", "ru": "пол"}, {"en": "to cover", "ru": "покрывать"}, {"en": "wet", "ru": "влажный, мокрый"}, {"en": "towel", "ru": "полотенце"}, {"en": "bathroom", "ru": "ванная комната"}, {"en": "to pick up", "ru": "подбирать"}, {"en": "smile", "ru": "улыбка"}, {"en": "to guess", "ru": "угадывать, догадываться"}, {"en": "dress", "ru": "платье"}, {"en": "top", "ru": "топ"}, {"en": "skirt", "ru": "юбка"}, {"en": "shirt", "ru": "рубашка"}, {"en": "belt", "ru": "ремень"}, {"en": "T-shirt", "ru": "футболка"}, {"en": "sweater", "ru": "свитер"}, {"en": "suit", "ru": "костюм"}, {"en": "coat", "ru": "пальто, пиджак"}, {"en": "tie", "ru": "галстук"}, {"en": "scarf", "ru": "шарф"}, {"en": "tracksuit", "ru": "спортивный костюм"}, {"en": "jacket", "ru": "куртка"}, {"en": "hat", "ru": "шляпа"}, {"en": "cap", "ru": "шапка, кепка"}, {"en": "blouse", "ru": "блуза"}, {"en": "pyjamas", "ru": "пижама"}, {"en": "trousers", "ru": "брюки"}, {"en": "jeans", "ru": "джинсы"}, {"en": "shorts", "ru": "шорты"}, {"en": "shoes", "ru": "туфли"}, {"en": "boots", "ru": "ботинки"}, {"en": "trainers", "ru": "кроссовки"}, {"en": "socks", "ru": "носки"}, {"en": "tights", "ru": "колготки, трико"}, {"en": "to get dressed", "ru": "одеваться"}, {"en": "to wear", "ru": "носить"}, {"en": "to take off", "ru": "снимать"}, {"en": "to try on", "ru": "мерить"}, {"en": "to put on", "ru": "надевать"}, {"en": "a store", "ru": "магазин"}, {"en": "a chain", "ru": "цепь; сеть магазинов"}, {"en": "behind", "ru": "позади, за"}, {"en": "rarely", "ru": "редко"}, {"en": "although", "ru": "хотя"}, {"en": "to prefer", "ru": "предпочитать"}, {"en": "a shop assistant", "ru": "продавец"}, {"en": "all over the world", "ru": "по всему миру"}, {"en": "successful", "ru": "успешный"}, {"en": "main", "ru": "главный, основной"}, {"en": "reason", "ru": "причина"}, {"en": "to react", "ru": "реагировать"}, {"en": "fashion", "ru": "мода"}, {"en": "fashionable", "ru": "модный"}, {"en": "to produce", "ru": "производить"}, {"en": "a customer", "ru": "покупатель, клиент"}, {"en": "to hurry up", "ru": "торопиться"}, {"en": "date", "ru": "дата; свидание"}, {"en": "data", "ru": "данные"}, {"en": "assignment", "ru": "задание"}, {"en": "to get (receive)", "ru": "получать"}, {"en": "to get", "ru": "добираться"}, {"en": "to get", "ru": "становиться"}, {"en": "to get", "ru": "добывать, доставать, заполучать"}, {"en": "to receive", "ru": "получать"}, {"en": "to reach", "ru": "достигать, добираться до"}, {"en": "to become", "ru": "становиться; становиться кем-либо"}, {"en": "to get tired", "ru": "уставать"}, {"en": "to get married", "ru": "жениться, выходить замуж"}, {"en": "to get stuck", "ru": "застревать"}, {"en": "to get angry", "ru": "сердиться"}, {"en": "to get annoyed", "ru": "раздражаться"}, {"en": "to get up", "ru": "вставать с постели"}, {"en": "to get down", "ru": "спускаться; приниматься за что-либо"}, {"en": "to get out", "ru": "выбираться, выходить; убираться из"}, {"en": "to get on", "ru": "садиться в транспорт; ладить с кем-либо"}, {"en": "to get back", "ru": "возвращаться, добираться назад"}, {"en": "to get over", "ru": "преодолевать"}, {"en": "difficulty", "ru": "трудность"}, {"en": "in", "ru": "с частями суток, сезонами, месяцами; через (о времени)"}, {"en": "in the morning / evening / afternoon", "ru": "утром / вечером / днём"}, {"en": "at night", "ru": "ночью"}, {"en": "by day", "ru": "днём"}, {"en": "at noon", "ru": "в полдень"}, {"en": "at midnight", "ru": "в полночь"}, {"en": "on", "ru": "с днями недели и датами"}, {"en": "from ... till / to ...", "ru": "от ... до ..."}, {"en": "since", "ru": "с какого-то времени"}, {"en": "by", "ru": "к какому-то времени"}, {"en": "last / next / this / that", "ru": "употребляются без предлога"}, {"en": "at the meeting / concert", "ru": "на собрании / концерте"}, {"en": "at sunrise", "ru": "на восходе солнца"}, {"en": "at present / at the moment", "ru": "в данный момент"}, {"en": "dawn", "ru": "заря"}, {"en": "sunrise", "ru": "рассвет, восход солнца"}, {"en": "sunset", "ru": "закат"}, {"en": "to", "ru": "дательный падеж; направление"}, {"en": "of", "ru": "родительный падеж"}, {"en": "necessary", "ru": "необходимый"}, {"en": "necessity", "ru": "необходимость"}, {"en": "with a knife", "ru": "ножом"}, {"en": "by my brother", "ru": "братом"}, {"en": "in fact", "ru": "на самом деле, по факту"}, {"en": "unusual", "ru": "необычный"}, {"en": "decision", "ru": "решение"}, {"en": "court", "ru": "суд"}, {"en": "rude", "ru": "грубый"}, {"en": "moody", "ru": "мрачный"}, {"en": "to throw", "ru": "бросать, выбрасывать"}, {"en": "exactly", "ru": "точно"}, {"en": "impossible", "ru": "невозможный"}, {"en": "to argue", "ru": "спорить"}, {"en": "to treat", "ru": "обращаться (с кем-либо), относиться (к кому-либо)"}, {"en": "to contribute", "ru": "делать вклад (во что-либо)"}, {"en": "contribution", "ru": "вклад"}, {"en": "to complain", "ru": "жаловаться"}, {"en": "to insult", "ru": "оскорблять"}, {"en": "to respect", "ru": "уважать"}, {"en": "in the end", "ru": "в конце концов"}, {"en": "to ruin", "ru": "разрушать"}, {"en": "law", "ru": "закон"}, {"en": "case", "ru": "дело, случай"}, {"en": "in this case", "ru": "в данном случае, в этом случае"}, {"en": "judge", "ru": "судья"}, {"en": "to tolerate", "ru": "терпеть"}, {"en": "intolerable", "ru": "нестерпимый, невыносимый"}, {"en": "to be asleep", "ru": "спать"}, {"en": "to fall asleep", "ru": "засыпать"}, {"en": "to go to bed", "ru": "идти спать"}, {"en": "to move", "ru": "двигать(-ся), переезжать"}, {"en": "to move house", "ru": "переезжать"}, {"en": "to leave", "ru": "покидать, уходить"}, {"en": "Future Continuous Tense", "ru": "будущее продолженное время"}, {"en": "Future Perfect Tense", "ru": "будущее совершённое время"}, {"en": "Perfect Continuous Tenses", "ru": "времена группы Perfect Continuous"}, {"en": "to laugh", "ru": "смеяться"}, {"en": "with joy", "ru": "от радости"}, {"en": "to invite", "ru": "приглашать"}, {"en": "to recover", "ru": "выздоравливать"}, {"en": "to join", "ru": "присоединяться"}, {"en": "to retire", "ru": "уходить на пенсию"}, {"en": "to invent", "ru": "придумывать, изобретать"}, {"en": "to prepare for", "ru": "готовиться к"}, {"en": "alone", "ru": "один, одна; в одиночестве"}, {"en": "fairy tales", "ru": "сказки"}, {"en": "to keep in touch", "ru": "держаться на связи, быть на связи, общаться"}, {"en": "to communicate", "ru": "общаться"}, {"en": "elder / younger", "ru": "старший / младший"}, {"en": "microwave", "ru": "микроволновка"}, {"en": "hoover / vacuum cleaner", "ru": "пылесос"}, {"en": "multicooker", "ru": "мультиварка"}, {"en": "to sweep", "ru": "подметать"}, {"en": "to go in for sports", "ru": "увлекаться спортом"}, {"en": "relaxed", "ru": "расслабленный"}, {"en": "previous", "ru": "предыдущий"}, {"en": "generation", "ru": "поколение"}, {"en": "although", "ru": "хотя"}, {"en": "obsessed", "ru": "одержимый"}, {"en": "to save", "ru": "экономить"}, {"en": "to suffer (from)", "ru": "страдать (от)"}, {"en": "to hurry", "ru": "спешить"}, {"en": "sickness", "ru": "болезнь"}, {"en": "to slow down", "ru": "замедлиться"}, {"en": "article", "ru": "статья"}, {"en": "to waste", "ru": "тратить впустую"}, {"en": "headline", "ru": "заголовок"}, {"en": "nowadays", "ru": "сегодня, в нынешнее время"}, {"en": "enough", "ru": "достаточно"}, {"en": "the only", "ru": "единственный"}, {"en": "specially", "ru": "специально"}, {"en": "traffic", "ru": "дорожное движение"}, {"en": "button", "ru": "кнопка; пуговица"}, {"en": "to predict", "ru": "предсказывать"}, {"en": "speed", "ru": "скорость"}];</p>
+<p class="p1">const STORAGE_KEY = "vocab_trainer_state_v1";</p>
+<p class="p2"><br></p>
+<p class="p1">let baseWords = DEFAULT_WORDS.map(w =&gt; ({ en: String(w.en).trim(), ru: String(w.ru).trim() }));</p>
+<p class="p1">let deck = [];</p>
+<p class="p1">let index = 0;</p>
+<p class="p1">let startIndex = 0;</p>
+<p class="p1">let missed = [];</p>
+<p class="p1">let knownCount = 0;</p>
+<p class="p1">let revealed = false;</p>
+<p class="p1">let attemptCount = 0;</p>
+<p class="p1">let isErrorReviewSession = false;</p>
+<p class="p2"><br></p>
+<p class="p1">const $ = id =&gt; document.getElementById(id);</p>
+<p class="p2"><br></p>
+<p class="p1">function normalizeText(s) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return String(s || "")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.toLowerCase()</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.replace(/ё/g, "е")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.replace(/[’']/g, "'")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.replace(/[().,!?;:—–-]/g, " ")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.replace(/\s+/g, " ")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.trim();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function splitVariants(raw) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return String(raw || "")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.split(/[;,/]/g)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.map(part =&gt; part.replace(/\(.*?\)/g, "").trim())</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter(Boolean);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function isAnswerCloseOrCorrect(typedRaw, expectedRaw) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const typedNorm = normalizeText(typedRaw);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!typedNorm) return false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const expectedNorm = normalizeText(expectedRaw);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (expectedNorm.includes(typedNorm) || typedNorm.includes(expectedNorm)) return true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const variants = splitVariants(expectedRaw).map(normalizeText).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const v of variants) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (v === typedNorm) return true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (typedNorm.length &gt;= 3 &amp;&amp; (v.includes(typedNorm) || typedNorm.includes(v))) return true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dist = levenshtein(typedNorm, v);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const maxLen = Math.max(typedNorm.length, v.length);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (maxLen &gt;= 4 &amp;&amp; dist &lt;= Math.max(1, Math.floor(maxLen * 0.35))) return true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return false;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function levenshtein(a, b) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m = a.length, n = b.length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!m) return n;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!n) return m;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dp = Array.from({ length: m + 1 }, (_, i) =&gt; [i]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let j = 1; j &lt;= n; j++) dp[0][j] = j;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 1; i &lt;= m; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let j = 1; j &lt;= n; j++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cost = a[i - 1] === b[j - 1] ? 0 : 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return dp[m][n];</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildHint(typedRaw, expectedRaw, attempts) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const variants = splitVariants(expectedRaw);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const primary = variants[0] || expectedRaw;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wordsArr = primary.split(/\s+/).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wordCountInfo = wordsArr.length &gt; 1 ? `слов/частей в варианте: ${wordsArr.length}` : `${primary.length} симв.`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const prefixLen1 = Math.min(primary.length, 2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const prefixLen2 = Math.min(primary.length, Math.max(3, Math.ceil(primary.length * 0.5)));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const firstPrefix = primary.slice(0, prefixLen1) + (primary.length &gt; prefixLen1 ? "…" : "");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const deeperPrefix = primary.slice(0, prefixLen2) + (primary.length &gt; prefixLen2 ? "…" : "");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const typedNorm = normalizeText(typedRaw);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let matchTip = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (typedNorm) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const normVariants = variants.map(normalizeText).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const best = normVariants.reduce((acc, v) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let common = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>while (common &lt; typedNorm.length &amp;&amp; common &lt; v.length &amp;&amp; typedNorm[common] === v[common]) common++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return common &gt; acc ? common : acc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (commonOrZero(best) &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>matchTip = `Совпадает начало (${best} букв). `;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if (variants.length &gt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>matchTip = `В таблице несколько вариантов (${variants.length}). `;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (attempts === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return `${matchTip}Начинается на «${firstPrefix}» (${wordCountInfo}). Попробуй уточнить написание и нажми Enter.`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `${matchTip}Подсказка шире: «${deeperPrefix}» (${wordCountInfo}). Можешь попробовать ещё раз или нажать «Показать ответ».`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function commonOrZero(n) { return n &gt; 0 ? n : 0; }</p>
+<p class="p2"><br></p>
+<p class="p1">function shuffleArray(arr) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const copy = arr.slice();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = copy.length - 1; i &gt; 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const j = Math.floor(Math.random() * (i + 1));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[copy[i], copy[j]] = [copy[j], copy[i]];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return copy;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function fillWordList() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("wordList").replaceChildren();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>baseWords.forEach((w, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const option = document.createElement("option");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>option.value = `${idx + 1}. ${w.en}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>option.label = w.ru;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("wordList").appendChild(option);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (baseWords.length &amp;&amp; !$("startWord").value.trim()) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("startWord").value = `1. ${baseWords[0].en}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function syncChips() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("shuffleChip").classList.toggle("active", $("shuffleToggle").checked);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("hintsChip").classList.toggle("active", $("hintsToggle").checked);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveState() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>baseWords,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>deck,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>index,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>startIndex,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>missed,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>knownCount,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>isErrorReviewSession,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>direction: $("direction").value,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>shuffle: $("shuffleToggle").checked,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hintsEnabled: $("hintsToggle").checked,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>startWordInput: $("startWord").value,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>finished: $("finish").classList.contains("show")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("saveStatusText").textContent = "Прогресс сохранён";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (_) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("saveStatusText").textContent = "Сохранение недоступно";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadState() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!raw) return false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!Array.isArray(data.baseWords) || !data.baseWords.length) return false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>baseWords = data.baseWords;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>deck = Array.isArray(data.deck) &amp;&amp; data.deck.length ? data.deck : baseWords.map((w, i) =&gt; ({ ...w, origNum: i + 1 }));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = Number.isInteger(data.index) ? Math.max(0, Math.min(data.index, deck.length)) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startIndex = Number.isInteger(data.startIndex) ? Math.max(0, Math.min(data.startIndex, deck.length)) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>missed = Array.isArray(data.missed) ? data.missed : [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>knownCount = Number.isInteger(data.knownCount) ? data.knownCount : 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>isErrorReviewSession = Boolean(data.isErrorReviewSession);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (data.direction === "en-ru" || data.direction === "ru-en") $("direction").value = data.direction;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("shuffleToggle").checked = Boolean(data.shuffle);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("hintsToggle").checked = data.hintsEnabled !== undefined ? Boolean(data.hintsEnabled) : true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (typeof data.startWordInput === "string") $("startWord").value = data.startWordInput;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>fillWordList();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>syncChips();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("importStatus").textContent = `Восстановлен сохранённый прогресс (слов в базе: ${baseWords.length}).`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (data.finished) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>finish(false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>$("finish").classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>$("quiz").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render(false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (_) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function dir() { return $("direction").value; }</p>
+<p class="p1">function promptText(w) { return dir() === "en-ru" ? w.en : w.ru; }</p>
+<p class="p1">function answerText(w) { return dir() === "en-ru" ? w.ru : w.en; }</p>
+<p class="p2"><br></p>
+<p class="p1">function hideHint() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>attemptCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("hintBox").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("hintText").textContent = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("typed").classList.remove("hint-active");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showHint(message) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("hintTitle").textContent = `Подсказка (попытка ${attemptCount}):`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("hintText").textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("hintBox").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("typed").classList.add("hint-active");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function render(shouldSave = true) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (index &gt;= deck.length) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>finish(shouldSave);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>revealed = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>hideHint();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const w = deck[index];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const totalInRun = Math.max(1, deck.length - startIndex);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const doneInRun = Math.max(0, index - startIndex);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("count").textContent = `Слово ${index + 1} из ${deck.length}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("cardIndexTag").textContent = w.origNum ? `База №${w.origNum}` : `Карточка #${index + 1}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("sessionModeLabel").textContent = isErrorReviewSession</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? "Режим: работа над ошибками"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: ($("shuffleToggle").checked ? "Режим: перемешанный порядок" : "Режим: по порядку");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("bar").style.width = `${Math.min(100, (doneInRun / totalInRun) * 100)}%`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("promptLabel").textContent = dir() === "en-ru" ? "Переведи на русский" : "Переведи на английский";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("prompt").textContent = promptText(w);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("typed").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("answerBox").classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("afterReveal").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("beforeReveal").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("prevBtn").disabled = index &lt;= startIndex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (shouldSave) saveState();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function reveal() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (revealed) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>revealed = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>hideHint();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const w = deck[index];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("correctAnswer").textContent = answerText(w);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const typed = $("typed").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("typedResult").textContent = typed ? `Твой ответ: ${typed}` : "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("answerBox").classList.add("show");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("beforeReveal").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("afterReveal").classList.remove("hidden");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function handleEnterKey() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (revealed) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("gotIt").click();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const typedRaw = $("typed").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const expected = answerText(deck[index]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!$("hintsToggle").checked) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reveal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!typedRaw) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reveal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (isAnswerCloseOrCorrect(typedRaw, expected)) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reveal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>attemptCount += 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showHint(buildHint(typedRaw, expected, attemptCount));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function recordMiss(reason) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const w = deck[index];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>missed.push({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>en: w.en,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ru: w.ru,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>origNum: w.origNum,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prompt: promptText(w),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>answer: answerText(w),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>typed: $("typed").value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reason</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>index++;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function markKnown() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>knownCount += 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>index++;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function goBack() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (index &lt;= startIndex) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>index--;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (missed.length &amp;&amp; missed[missed.length - 1].prompt === promptText(deck[index])) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>missed.pop();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (knownCount &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>knownCount--;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function finish(shouldSave = true) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("quiz").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("finish").classList.add("show");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reviewedCount = Math.max(0, index - startIndex);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const plannedCount = Math.max(0, deck.length - startIndex);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("summary").textContent = `Пройдено слов: ${reviewedCount} из ${plannedCount} (старт с № ${startIndex + 1}). Ошибок и пропусков: ${missed.length}.`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("statReviewed").textContent = String(reviewedCount);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("statKnown").textContent = String(knownCount);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("statMissed").textContent = String(missed.length);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("practiceErrorsBtn").classList.toggle("hidden", missed.length === 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!missed.length) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("missedOutput").innerHTML = '&lt;div class="empty"&gt;Ошибок и пропусков нет. Отличная работа!&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (shouldSave) saveState();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const table = document.createElement("table");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table.className = "missed";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table.innerHTML = '&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Слово&lt;/th&gt;&lt;th&gt;Правильный ответ&lt;/th&gt;&lt;th&gt;Твой ответ&lt;/th&gt;&lt;th&gt;Статус&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const body = document.createElement("tbody");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const m of missed) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tr = document.createElement("tr");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (const val of [m.prompt, m.answer, m.typed || "—", m.reason || "ошибка"]) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const td = document.createElement("td");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>td.textContent = val;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tr.appendChild(td);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body.appendChild(tr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table.appendChild(body);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("missedOutput").replaceChildren(table);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (shouldSave) saveState();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function prepareDeck({ customList = null, startPos = 0, shuffle = false, errorReview = false }) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const source = customList</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? customList.map((w, i) =&gt; ({ en: w.en, ru: w.ru, origNum: w.origNum || (i + 1) }))</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: baseWords.map((w, i) =&gt; ({ en: w.en, ru: w.ru, origNum: i + 1 }));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>isErrorReviewSession = errorReview;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>missed = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>knownCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (shuffle) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const head = source.slice(0, startPos);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tail = shuffleArray(source.slice(startPos));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>deck = head.concat(tail);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startIndex = startPos;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = startPos;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>deck = source;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startIndex = Math.max(0, Math.min(startPos, deck.length));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = startIndex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("finish").classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("quiz").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function findStartIndexFromInput() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const raw = $("startWord").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!raw) return 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const numMatch = raw.match(/^(\d+)\s*(?:\.|-|:|$)/);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (numMatch) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const n = parseInt(numMatch[1], 10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (n &gt;= 1 &amp;&amp; n &lt;= baseWords.length) return n - 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const stripped = raw.replace(/^\d+\.\s*/, "").trim().toLocaleLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const exactIdx = baseWords.findIndex(w =&gt; w.en.trim().toLocaleLowerCase() === stripped);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (exactIdx &gt;= 0) return exactIdx;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const partialIdx = baseWords.findIndex(w =&gt; w.en.trim().toLocaleLowerCase().includes(stripped));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return partialIdx;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function startFromWord() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const found = findStartIndexFromInput();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (found &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("startWord").setCustomValidity("Выбери номер или английское слово из списка");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("startWord").reportValidity();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("startWord").setCustomValidity("");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prepareDeck({ startPos: found, shuffle: $("shuffleToggle").checked, errorReview: false });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return true;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function parseDelimitedText(text) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter(l =&gt; l.trim());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!lines.length) return [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sample = lines.slice(0, 10).join("\n");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const semiCount = (sample.match(/;/g) || []).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tabCount = (sample.match(/\t/g) || []).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const commaCount = (sample.match(/,/g) || []).length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let delimiter = ",";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (tabCount &gt;= semiCount &amp;&amp; tabCount &gt;= commaCount &amp;&amp; tabCount &gt; 0) delimiter = "\t";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (semiCount &gt;= commaCount &amp;&amp; semiCount &gt; 0) delimiter = ";";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rows = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const line of lines) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const parts = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let cur = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let inQuotes = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let i = 0; i &lt; line.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ch = line[i];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (ch === '"') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>inQuotes = !inQuotes;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (ch === delimiter &amp;&amp; !inQuotes) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parts.push(cur.trim());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cur = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cur += ch;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>parts.push(cur.trim());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const en = (parts[0] || "").replace(/^"|"$/g, "").trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ru = (parts[1] || "").replace(/^"|"$/g, "").trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (en &amp;&amp; ru) rows.push({ en, ru });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (rows.length &amp;&amp; /^(english|en|слово|word)$/i.test(rows[0].en) &amp;&amp; /^(перевод|ru|translation)$/i.test(rows[0].ru)) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rows.shift();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return rows;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">$("reveal").onclick = reveal;</p>
+<p class="p1">$("dontKnow").onclick = () =&gt; recordMiss("не знаю");</p>
+<p class="p1">$("finishNow").onclick = () =&gt; finish(true);</p>
+<p class="p1">$("finishAfter").onclick = () =&gt; finish(true);</p>
+<p class="p1">$("gotIt").onclick = markKnown;</p>
+<p class="p1">$("missedIt").onclick = () =&gt; recordMiss("ошибка");</p>
+<p class="p1">$("prevBtn").onclick = goBack;</p>
+<p class="p2"><br></p>
+<p class="p1">$("direction").onchange = () =&gt; render();</p>
+<p class="p1">$("shuffleToggle").onchange = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>syncChips();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prepareDeck({ startPos: index &lt; deck.length ? index : 0, shuffle: $("shuffleToggle").checked, errorReview: isErrorReviewSession });</p>
+<p class="p1">};</p>
+<p class="p1">$("hintsToggle").onchange = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>syncChips();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!$("hintsToggle").checked) hideHint();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveState();</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">$("startBtn").onclick = startFromWord;</p>
+<p class="p1">$("startWord").addEventListener("change", startFromWord);</p>
+<p class="p1">$("startWord").addEventListener("input", () =&gt; $("startWord").setCustomValidity(""));</p>
+<p class="p2"><br></p>
+<p class="p1">$("practiceErrorsBtn").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!missed.length) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const errorWords = missed.map(m =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>en: m.en || (dir() === "en-ru" ? m.prompt : m.answer),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ru: m.ru || (dir() === "en-ru" ? m.answer : m.prompt),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>origNum: m.origNum</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prepareDeck({ customList: errorWords, startPos: 0, shuffle: $("shuffleToggle").checked, errorReview: true });</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">$("restart").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prepareDeck({ startPos: 0, shuffle: $("shuffleToggle").checked, errorReview: false });</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">$("resetSaveBtn").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>baseWords = DEFAULT_WORDS.map(w =&gt; ({ en: String(w.en).trim(), ru: String(w.ru).trim() }));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>fillWordList();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("startWord").value = `1. ${baseWords[0].en}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("importStatus").textContent = `Сброшено к базовому списку (${baseWords.length} слов).`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prepareDeck({ startPos: 0, shuffle: $("shuffleToggle").checked, errorReview: false });</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">$("importFile").addEventListener("change", async e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const file = e.target.files?.[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!file) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ext = file.name.split(".").pop().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let imported = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (ext === "csv" || ext === "tsv" || ext === "txt") {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text = await file.text();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>imported = parseDelimitedText(text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bytes = await file.arrayBuffer();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const wb = XLSX.read(bytes, { type: "array" });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grid = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>imported = grid.slice(1)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(r =&gt; ({ en: String(r[0] ?? "").trim(), ru: String(r[1] ?? "").trim() }))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(r =&gt; r.en &amp;&amp; r.ru);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!imported.length) throw new Error("Не нашёл строки с двумя заполненными столбцами.");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>baseWords = imported;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fillWordList();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("startWord").value = `1. ${baseWords[0].en}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("importStatus").textContent = `Импортировано слов: ${baseWords.length} из «${file.name}».`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prepareDeck({ startPos: 0, shuffle: $("shuffleToggle").checked, errorReview: false });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$("importStatus").textContent = `Не удалось импортировать таблицу: ${err.message}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e.target.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">$("typed").addEventListener("keydown", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (e.key === "Enter") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>handleEnterKey();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">fillWordList();</p>
+<p class="p1">if (!loadState()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$("startWord").value = `1. ${baseWords[0].en}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prepareDeck({ startPos: 0, shuffle: false, errorReview: false });</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
